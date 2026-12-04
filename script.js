@@ -1,29 +1,8 @@
-'use strict';
-const root = document.documentElement;
-const theme = document.getElementById('theme');
-let saved;
-try { saved = localStorage.getItem('portfolio-theme'); } catch (_) {}
-function setTheme(value) {
-  root.dataset.theme = value;
-  theme.textContent = value === 'dark' ? '☼' : '☾';
-  theme.setAttribute('aria-label', `Switch to ${value === 'dark' ? 'light' : 'dark'} theme`);
-}
-setTheme(saved === 'light' || saved === 'dark' ? saved : 'dark');
-theme.addEventListener('click', () => {
-  const value = root.dataset.theme === 'dark' ? 'light' : 'dark';
-  setTheme(value);
-  try { localStorage.setItem('portfolio-theme', value); } catch (_) {}
-});
-const menu = document.getElementById('menu');
-const nav = document.getElementById('navlinks');
-function closeMenu() { nav.classList.remove('open'); menu.setAttribute('aria-expanded', 'false'); }
-menu.addEventListener('click', () => menu.setAttribute('aria-expanded', String(nav.classList.toggle('open'))));
-nav.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
-const filters = document.querySelectorAll('.filter');
-const projects = document.querySelectorAll('.project');
-filters.forEach(button => button.addEventListener('click', () => {
-  filters.forEach(b => { b.classList.toggle('active', b === button); b.setAttribute('aria-pressed', String(b === button)); });
-  projects.forEach(p => { p.hidden = button.dataset.filter !== 'all' && !p.dataset.category.split(' ').includes(button.dataset.filter); });
-}));
-document.getElementById('year').textContent = new Date().getFullYear();
+const root=document.documentElement, theme=document.querySelector('#theme'), menu=document.querySelector('#menu'), nav=document.querySelector('#navlinks');
+function setTheme(value){root.dataset.theme=value;theme.textContent=value==='dark'?'☀':'☾';theme.setAttribute('aria-label',`Switch to ${value==='dark'?'light':'dark'} theme`);try{localStorage.setItem('jk-theme',value)}catch{}}
+try{setTheme(localStorage.getItem('jk-theme')==='light'?'light':'dark')}catch{setTheme('dark')}
+theme.addEventListener('click',()=>setTheme(root.dataset.theme==='dark'?'light':'dark'));
+function closeMenu(){nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}
+menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open))});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
+const filters=[...document.querySelectorAll('.filter')],projects=[...document.querySelectorAll('.project')];filters.forEach(b=>b.addEventListener('click',()=>{filters.forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b))});projects.forEach(p=>p.hidden=b.dataset.filter!=='all'&&!p.dataset.category.split(' ').includes(b.dataset.filter))}));
+const search=document.querySelector('#tool-search'),groups=[...document.querySelectorAll('.toolgroup')],count=document.querySelector('#tool-count');function searchTools(){let matches=0;const q=search.value.trim().toLowerCase();groups.forEach(g=>{let n=0;const heading=g.querySelector('h3').textContent.toLowerCase();g.querySelectorAll('.tags span').forEach(t=>{t.hidden=!(heading.includes(q)||t.textContent.toLowerCase().includes(q));if(!t.hidden)n++});g.hidden=!n;matches+=n});count.textContent=`${matches} technologies`;document.querySelector('#no-tools').hidden=matches!==0}search.addEventListener('input',searchTools);searchTools();document.querySelector('#year').textContent=new Date().getFullYear();

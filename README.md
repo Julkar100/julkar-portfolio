@@ -1,18 +1,31 @@
-# Professional portfolio
+# Julone Chandra Kermaker — portfolio
 
-Static, responsive, dependency-free portfolio. Open `index.html` locally to preview. No build step, backend, API key or third-party scripts required.
+Static HTML/CSS/JS website. No dependencies, backend, build command or secrets.
 
-## Publish with GitHub Pages
-1. Create a public GitHub repository named `Julkar100.github.io` (matching your username). If it already exists, review its contents before replacing any files.
-2. Upload `index.html`, `style.css`, `script.js`, `.nojekyll` and optionally this README to the repository root, not inside another directory.
-3. In repository Settings → Pages, choose Deploy from a branch, `main`, `/ (root)`, and Save.
-4. Check the deployment status in Actions or Settings → Pages. Open the published URL before submitting it to an employer: https://julkar100.github.io/
+## Local preview
 
-Alternatively, create a repository called `portfolio`; the expected project site address is https://julkar100.github.io/portfolio/ after Pages is enabled.
+```sh
+python3 -m http.server 8080 --bind 127.0.0.1
+```
 
-## Before publishing
-- Confirm spelling of name, official designation, certification names and current employment. The content is based on previously discussed profile information, not independently validated credential records.
-- Add employment dates or previous roles only if accurate. No unverified quantitative achievements are included.
-- The case studies are anonymized descriptions of work, not public repositories or published audit evidence. Obtain employer authorization before sharing any internal evidence.
-- Contact uses LinkedIn and GitHub; no unverified email or phone is included.
-- Optional: add a sanitized CV PDF to the root and link to it from the hero section.
+Open http://localhost:8080/ from the project directory.
+
+## Update existing GitHub Pages repository
+
+Clone the existing repository if necessary. Copy the extracted project files (including `.nojekyll` and `assets/`) into the repository root. Do not replace the `.git` directory. Review the public CV and photograph before publishing. The CV contains public-facing contact details including a phone number; remove it from the PDF if you do not want to publish it.
+
+```sh
+git status
+git add index.html style.css script.js assets README.md .nojekyll
+git commit -m "Refresh professional portfolio and resume"
+git push origin main
+```
+
+GitHub Settings → Pages → Deploy from a branch → main → / (root).
+Check Actions for successful Pages deployment. Expected URL: https://julkar100.github.io/julkar-portfolio/
+
+All local asset paths are relative, so the site works at the project subpath. No GitHub Actions workflow is required for the existing branch-based setup.
+
+## Content
+
+Career history and credentials follow the latest reference-style CV. Organizational ISO 27001 achievement and ongoing ISO 42001 work are distinct from individual certifications. The tools list includes previously supplied professional tools. No internal endpoints or credentials are included. Contact uses mailto, not a server-side form. Update assets/resume.pdf when your resume changes.
